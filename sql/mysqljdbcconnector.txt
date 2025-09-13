@@ -1,0 +1,57 @@
+package jdbc;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+
+public class ProjectTaskInsert {
+    public static void main(String[] args) {
+        // Database connection details
+        String url = "jdbc:mysql://localhost:3306/company"; // Database = company
+        String user = "root"; // replace with your DB username
+        String password = "system"; // replace with your DB password
+
+        try {
+            // Load MySQL JDBC Driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Establish connection
+            Connection con = DriverManager.getConnection(url, user, password);
+
+            // Create table if not exists (employee table)
+            String createTable = "CREATE TABLE IF NOT EXISTS employee("
+                    + "empcode INT PRIMARY KEY, "
+                    + "empname VARCHAR(50), "
+                    + "empage INT, "
+                    + "empsalary DOUBLE)";
+            con.createStatement().execute(createTable);
+
+            // Insert query
+            String insertSQL = "INSERT INTO employee (empcode, empname, empage, empsalary) VALUES (?, ?, ?, ?)";
+            PreparedStatement ps = con.prepareStatement(insertSQL);
+
+            // Employee data
+            Object[][] employees = {
+                    {101, "Jenny", 25, 10000.0},
+                    {102, "Jacky", 30, 20000.0},
+                    {103, "Joe", 20, 40000.0},
+                    {104, "John", 40, 80000.0},
+                    {105, "Shameer", 25, 90000.0}
+            };
+
+            // Insert rows
+            for (Object[] emp : employees) {
+                ps.setInt(1, (int) emp[0]);
+                ps.setString(2, (String) emp[1]);
+                ps.setInt(3, (int) emp[2]);
+                ps.setDouble(4, (double) emp[3]);
+                ps.executeUpdate();
+            }
+
+            System.out.println("✅ Data inserted successfully into employee table!");
+
+            con.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

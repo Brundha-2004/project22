@@ -1,0 +1,46 @@
+create database task9;
+use task9;
+CREATE TABLE Empl (
+    empno INT PRIMARY KEY,
+    ename VARCHAR(20),
+    job VARCHAR(20),
+    mgr INT,
+    hiredate DATE,
+    sal DECIMAL(10,2),
+    comm DECIMAL(10,2),
+    deptno int);
+select*from empl;
+INSERT INTO Empl (empno, ename, job, mgr, hiredate, sal, comm, deptno) VALUES
+(8898, 'SMITH', 'CLERK', 8902, '1980-12-18', 800, NULL, 20),
+(8949, 'ANYA', 'SALESMAN', 8890, '1982-02-20', 1600, 300, 30),
+(8920, 'SETH', 'SALESMAN', 8890, '1981-02-22', 1250, 500, 30),
+(8566, 'WAHADEVAN', 'MANAGER', 8839, '1981-04-02', 2850, NULL, 20),
+(8988, 'NOMIN', 'SALESMAN', 8890, '1981-09-28', 1250, 1400, 30),
+(8968, 'BINA', 'MANAGER', 8839, '1981-05-09', 2850, NULL, 30),
+(8888, 'SATYASH', 'MANAGER', 8839, '1981-06-09', 2450, NULL, 10),
+(8890, 'SCOTT', 'ANALYST', 8566, '1992-12-09', 3000, NULL, 20),
+(8839, 'AMIR', 'PRESIDENT', NULL, '1991-11-18', 5000, NULL, 10);
+
+SELECT ename, sal 
+FROM Empl
+WHERE sal >= 2200;
+
+SELECT * 
+FROM Empl
+WHERE comm IS NULL OR comm = 0;
+
+SELECT ename, sal 
+FROM Empl
+WHERE sal BETWEEN 2500 AND 4000;
+
+SELECT ename, job, sal 
+FROM Empl
+WHERE mgr IS NULL;
+
+SELECT ename 
+FROM Empl
+WHERE SUBSTRING (ename, 3,1)='A';
+
+SELECT ename 
+FROM Empl
+WHERE ename LIKE '%T';
